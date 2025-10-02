@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bytecorp - Reports</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="css/styles.css">
+
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+  <div class="grid-container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="menu-icon" onclick="openSidebar()">
+        <span class="material-icons-outlined">menu</span>
+      </div>
+      <div class="header-left">
+        <span class="material-icons-outlined">search</span>
+      </div>
+      <div class="header-right">
+        <span class="material-icons-outlined">account_circle</span>
+      </div>
+    </header>
+    
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-title">
+        <div class="sidebar-brand">Bytecorp</div>
+        <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+      </div>
+      <div class="logo-name">
+            <div class="logo-image">
+               <img src="images/black bytecorp.png" alt="">
+            </div>
+            <span class="logo-image"></span>
+
+
+      <ul class="sidebar-list">
+        <li class="sidebar-list-item"><a href="dashboard.html"><span class="material-icons-outlined">dashboard</span> Dashboard</a></li>
+        <li class="sidebar-list-item"><a href="products.html"><span class="material-icons-outlined">inventory_2</span> Products</a></li>
+        <li class="sidebar-list-item"><a href="orders.html"><span class="material-icons-outlined">shopping_cart</span> Orders</a></li>
+        <li class="sidebar-list-item"><a href="report.html"><span class="material-icons-outlined">poll</span> Reports</a></li>
+        <li class="sidebar-list-item"><a href="settings.html"><span class="material-icons-outlined">settings</span> Settings</a></li>
+      </ul>
+    </aside>
+    
+
+    <!-- Main -->
+    <main class="main-container">
+      <div class="main-title">
+        <p class="font-weight-bold">Reports</p>
+      </div>
+
+      <div class="main-cards">
+        <div class="card">
+          <div class="card-inner">
+            <p class="text-primary">Revenue Generated</p>
+            <span>$25,000</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <p class="text-primary">Orders This Month</p>
+            <span>320</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-inner">
+            <p class="text-primary">Orders Completed</p>
+            <span>280</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="charts-card">
+          <p class="chart-title">Monthly Revenue</p>
+          <div id="revenue-chart"></div>
+        </div>
+
+        <div class="charts-card">
+          <p class="chart-title">Orders Trend</p>
+          <div id="orders-chart"></div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts.js"></script>
+  <script>
+    const revenueChartOptions = {
+      series: [{
+        name: "Revenue",
+        data: [5000, 7000, 4000, 8000, 10000, 9000, 12000]
+      }],
+      chart: {
+        type: "bar",
+        height: 350
+      },
+      colors: ["#246dec"],
+      xaxis: {
+        categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+      }
+    };
+
+    const revenueChart = new ApexCharts(document.querySelector("#revenue-chart"), revenueChartOptions);
+    revenueChart.render();
+
+    const ordersChartOptions = {
+      series: [
+        {
+          name: "Orders Placed",
+          data: [50, 70, 60, 90, 100, 80, 120]
+        },
+        {
+          name: "Orders Completed",
+          data: [45, 65, 58, 85, 95, 75, 115]
+        }
+      ],
+      chart: {
+        type: "line",
+        height: 350
+      },
+      colors: ["#4f35a1", "#f5b74f"],
+      stroke: {
+        curve: "smooth"
+      },
+      xaxis: {
+        categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+      }
+    };
+
+    const ordersChart = new ApexCharts(document.querySelector("#orders-chart"), ordersChartOptions);
+    ordersChart.render();
+  </script>
+</body>
+</html>

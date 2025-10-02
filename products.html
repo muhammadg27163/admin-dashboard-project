@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Bytecorp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="grid-container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="menu-icon" onclick="openSidebar()">
+        <span class="material-icons-outlined">menu</span>
+      </div>
+      <div class="header-left">
+        <h2>Products</h2>
+      </div>
+      <div class="header-right">
+        <span class="material-icons-outlined">notifications</span>
+        <span class="material-icons-outlined">email</span>
+        <span class="material-icons-outlined">account_circle</span>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-title">
+        <div class="sidebar-brand">
+          <span class="material-icons-outlined">inventory</span> Bytecorp
+        </div>
+        <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+      </div>
+      <div class="logo-name">
+            <div class="logo-image">
+               <img src="images/black bytecorp.png" alt="">
+            </div>
+            <span class="logo-image"></span>
+      <ul class="sidebar-list">
+        <li class="sidebar-list-item"><a href="dashboard.html"><span class="material-icons-outlined">dashboard</span> Dashboard</a></li>
+        <li class="sidebar-list-item"><a href="products.html"><span class="material-icons-outlined">inventory_2</span> Products</a></li>
+        <li class="sidebar-list-item"><a href="orders.html"><span class="material-icons-outlined">shopping_cart</span> Orders</a></li>
+        <li class="sidebar-list-item"><a href="report.html"><span class="material-icons-outlined">poll</span> Reports</a></li>
+        <li class="sidebar-list-item">
+            <a href="settings.html" target="_blank">
+              <span class="material-icons-outlined">settings</span> Settings
+            </a>
+          </li>
+      </ul>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-container">
+      <div class="main-title">
+        <p class="font-weight-bold">PRODUCTS</p>
+        <button class="add-btn">+ Add Product</button>
+      </div>
+
+      <div class="products-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Team Members</th>
+              <th>Team Leads</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>AI Consultancy</td>
+              <td>$300</td>
+              <td>25</td>
+              <td>Ali Asad</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>UI/UX Package</td>
+              <td>$200</td>
+              <td>12</td>
+              <td>Memon</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Mobile App Dev</td>
+              <td>$500</td>
+              <td>8</td>
+              <td>Chippa</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Blockchain Service</td>
+              <td>$700</td>
+              <td>5</td>
+              <td>Sam</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
